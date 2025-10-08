@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration Form</title>
+</head>
+<body>
+<style>
+     
+    body { font-family: Arial, sans-serif; padding: 20px; background:#f7f7f7; }
+    form { max-width: 900px; margin: 0 auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); }
+    fieldset { margin-bottom:18px; padding:16px; border-radius:6px; border:1px solid #ccc; }
+    legend { font-weight:700; padding:0 8px; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .col { flex:1 1 220px; min-width:220px; display:flex; flex-direction:column; margin-bottom:10px; }
+    label { margin-bottom:6px; font-size:14px; }
+    input[type="text"], input[type="date"], input[type="email"], input[type="tel"], select, textarea {
+      padding:8px; border:1px solid #bbb; border-radius:4px; font-size:14px;
+    }
+    input[type="file"] { padding:6px 0; }
+    .small { max-width:160px; }
+    .skills { display:flex; gap:10px; flex-wrap:wrap; }
+    .actions { text-align:right; }
+    button { padding:10px 18px; border:none; border-radius:6px; background:#2b80ff; color:white; font-size:14px; cursor:pointer; }
+    .note { font-size:13px; color:#555; margin-top:6px; }
+  
+</style>
+  <h1>Student Registration</h1>
+
+  <form id="studentForm" action="#" method="post" enctype="multipart/form-data">
+    <!-- 1. Personal Information -->
+    <fieldset>
+      <legend>Personal Information</legend>
+
+      <div class="row">
+        <div class="col">
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="fullName" type="text" placeholder="e.g. Saraswathi R" required>
+        </div>
+
+        <div class="col small">
+          <label for="dob">Date of birth</label>
+          <input id="dob" name="dob" type="date" required>
+        </div>
+
+        <div class="col small">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender" required>
+            <option value="">-- Select --</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="other">Other</option>
+            <option value="prefer_not">Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="col small">
+          <label for="blood">Blood group</label>
+          <select id="blood" name="blood" required>
+            <option value="">-- Select --</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+          </select>
+        </div>
+
+        <div class="col">
+          <label for="religion">Religion</label>
+          <select id="religion" name="religion" required>
+            <option value="">-- Select --</option>
+            <option>Hindu</option>
+            <option>Muslim</option>
+            <option>Christian</option>
+            <option>Sikh</option>
+            <option>Buddhist</option>
+            <option>Jain</option>
+            <option>Other</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+
+        <div class="col">
+          <label for="nationality">Nationality</label>
+          <input id="nationality" name="nationality" type="text" placeholder="e.g. Indian" required>
+        </div>
+
+        <div class="col">
+          <label for="photo">Photo upload</label>
+          <input id="photo" name="photo" type="file" accept="image/*" required>
+          <div class="note">Accepted: JPG, PNG. Max size should be validated on server side.</div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- 2. Contact Information -->
+    <fieldset>
+      <legend>Contact Information</legend>
+
+      <div class="row">
+        <div class="col">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="col small">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91-XXXXXXXXXX" pattern="[0-9+-\s]+" required>
+        </div>
+
+        <div class="col">
+          <label for="permanentAddress">Permanent address</label>
+          <textarea id="permanentAddress" name="permanentAddress" rows="3" placeholder="House, street, city, state, pin code" required></textarea>
+        </div>
+
+        <div class="col">
+          <label for="CurrentAddress">CurrentAddress</label>
+          <textarea id="CurrentAddress" name="CurrentAddress" rows="3" placeholder="House, street, city, state, pin code" required></textarea>
+        </div>
+      </div>
+      </div>
+
+    </fieldset>
+
+    <!-- 3. Parent Contact -->
+    <fieldset>
+      <legend>Parent / Guardian Contact</legend>
+
+      <div class="row">
+        <div class="col">
+          <label for="Father Name">Father Name</label>
+          <input id="Father Name" name="Father Name" type="text" placeholder="e.g. R. Kumar" required>
+        </div>
+
+        <div class="col">
+          <label for="Mother Name">Mother Name</label>
+          <input id="Mother Name" name="Mother Name" type="text" placeholder="e.g. R. priya" required>
+        </div>
+
+
+        <div class="col">
+          <label for="Annual-income">Annual-income</label>
+          <input id="Annual-income" name="Annual-income" type="text" placeholder="e.g. 50000" required>
+        </div>
+
+          <div class="col">
+          <label for="occupation">Occupation</label>
+          <input id="occupation" name="occupation" type="text" placeholder="e.g. teacher" required>
+        </div>
+
+        <div class="col small">
+          <label for="parentPhone">Parent phone</label>
+          <input id="parentPhone" name="parentPhone" type="tel" placeholder="+91-XXXXXXXXXX" required>
+        </div>
+
+        <div class="col">
+          <label for="parentEmail">Parent email (optional)</label>
+          <input id="parentEmail" name="parentEmail" type="email" placeholder="parent@example.com">
+        </div>
+
+      </div>
+    </fieldset>
+
+    <!-- 4. Academic Information -->
+    <fieldset>
+      <legend>Academic Information</legend>
+
+      <div class="row">
+        <div class="col small">
+          <label for="studentId">Student / Enrollment ID</label>
+          <input id="studentId" name="studentId" type="text" placeholder="e.g. ENR2025XXXX" required>
+        </div>
+
+        <div class="col">
+          <label for="previousQualification">Previous qualification (10th / 12th / Diploma)</label>
+          <input id="previousQualification" name="previousQualification" type="text" placeholder="e.g. 12th - State Board, 2024" required>
+        </div>
+
+        <div class="col small">
+          <label for="course">Course applied for</label>
+          <select id="course" name="course" required>
+            <option value="">-- Select --</option>
+            <option>B.Sc</option>
+            <option>M.Sc</option>
+            <option>B.Com</option>
+            </select></div>
+
+
+ <div class="col small">
+          <label for="department">Department</label>
+          <select id="department" name="department" required>
+            <option value="">-- Select --</option>
+            <option>computer science</option>
+            <option>Maths</option>
+            <option>english</option>
+            </select></div>
+
+
+             <div class="col small">
+          <label for="Skills">Skills</label>
+          <select id="Skills" name="Skills" required>
+            <option value="">-- Select --</option>
+            <option>Full-Stack Developer</option>
+            <option>DataAnalysis</option>
+            <option>Artificial-Intelligence</option>
+            <option>MachineLearning</option>
+            <option>UI/UX</option>
+            </select></div>
+          </body>
+          </html>
